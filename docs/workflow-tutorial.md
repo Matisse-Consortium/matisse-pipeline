@@ -295,24 +295,14 @@ This is the **transfer-function (visibility) calibration**. It:
 > **`calibrate` vs `flux_calibrate` — what's the difference?**
 > `matisse calibrate` corrects the **visibilities and closure phases** via the
 > transfer function. `matisse flux_calibrate` is different: it calibrates the
-> **spectra** — either the *total flux* (`OI_FLUX`) or the *correlated flux*
-> (`OI_VIS`) — by dividing the observed spectrum by a transfer function derived
+> **spectra** — either the *total flux* (`FLUXDATA` column of `OI_FLUX`) or the *correlated flux*
+> (`VISAMP` column of `OI_VIS`) — by dividing the observed spectrum by a transfer function derived
 > from a spectrophotometric calibrator (a star whose true spectrum is known).
-> The result is an absolute, physical flux **in janskys (Jy)**. Different
+> The result is an absolute, physical flux density **in janskys (Jy)**. Different
 > purpose, different products: use it when you care about the
 > spectral/photometric content, not just the visibilities.
 
 <!-- markdownlint-disable-next-line MD028 -->
-
-> [!IMPORTANT]
-> **LM vs N band — what is actually measured.** In the **LM band** MATISSE
-> records *absolute* (total-flux) visibilities, so both the total flux
-> (`OI_FLUX`) and the visibilities (`OI_VIS2` / `VISAMP`) are available. In
-> the **N band**, however, there is **no absolute visibility**: only the
-> *correlated flux* is measured, and it lives in the `VISAMP` column of
-> `OI_VIS`. Consequently the **`OI_FLUX` table is empty in the N band**.
-> In practice this means `--mode flux` (total flux) is only meaningful for LM;
-> for N you should use `--mode corrflux`.
 
 This step is normally run **on the calibrated data** (the output of
 `matisse calibrate`), so point `--data-dir` at your `calibrated/` folder:
