@@ -352,7 +352,6 @@ def calibrate_total_flux(
         for i in range(N_TEL):
             f_cal_exp = flux_cal[i::N_TEL]
             ferr_cal_exp = fluxerr_cal[i::N_TEL]
-            print("ferr_cal_exp = ", ferr_cal_exp)
             weight = 1 / (ferr_cal_exp * ferr_cal_exp)
             flux_cal_ave[i, :] = np.average(f_cal_exp, axis=0, weights=weight)
             ferr_cal_ave[i, :] = 1 / np.sqrt(np.sum(weight, axis=0))

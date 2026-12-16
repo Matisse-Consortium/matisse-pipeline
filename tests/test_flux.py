@@ -333,8 +333,9 @@ def test_lookup_starsflux_timeout_returns_none(monkeypatch):
     seen_timeouts = []
 
     class FakeVizier:
-        def __init__(self, timeout=None):
+        def __init__(self, timeout=None, vizier_server=None):
             seen_timeouts.append(timeout)
+            assert vizier_server == "vizier.cfa.harvard.edu"
 
         @staticmethod
         def query_object(*_args, **_kwargs):
@@ -1149,8 +1150,9 @@ def _patch_vizier(monkeypatch, query_object):
     """Inject a fake ``astroquery.vizier`` module exposing a stub Vizier."""
 
     class FakeVizier:
-        def __init__(self, timeout=None):
+        def __init__(self, timeout=None, vizier_server=None):
             self.timeout = timeout
+            self.vizier_server = vizier_server
 
     FakeVizier.query_object = staticmethod(query_object)
 
