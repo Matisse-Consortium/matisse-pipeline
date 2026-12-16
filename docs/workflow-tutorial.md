@@ -280,6 +280,7 @@ This is the **transfer-function (visibility) calibration**. It:
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description |
 | --- | --- |
+| `--data-dir` / `-d` | Directory containing the reduced MATISSE OIFITS files (default: current). |
 | `--result-dir` / `-r` | Output directory (default: `calibrated/`). |
 | `--timespan` / `-t` | Maximum science↔calibrator time separation, **in hours** (default `1`). *(Older versions used days.)* |
 | `--bands` / `-b` | Bands to process: `LM`, `N`, or both. Repeat to select several (e.g. `--bands LM --bands N`). Default: both. |
