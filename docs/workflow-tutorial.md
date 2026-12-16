@@ -38,7 +38,7 @@ throughout this guide:
 | **Visibility (V²) & closure phase** | The core interferometric observables: how "contrasted" the fringes are (related to source size) and a phase quantity robust to atmospheric noise (related to source asymmetry). |
 | **Baseline** | One pair of telescopes. The 4 VLTI telescopes give 6 baselines (and 4 closure-phase triangles). |
 | **L/M and N bands** | The two infrared wavelength regions MATISSE records, on two separate detectors. "LM" is the shorter-wavelength band (3-5 µm), "N" the longer one (8-13 µm). |
-| **BCD** (Beam Commuting Device) | An optical component that swaps the VLTI beams. Combining the different BCD positions improves the differential phase, closure phase and signal-to-noise ratio. |
+| **BCD** (Beam Commuting Device) | An optical component that swaps the VLTI beams and that is used for instrumental phase correction. There are two BCDs in MATISSE (one for each pair of beams). A minimal MATISSE observing sequence includes one cycle of 4 BCD configurations (without chopping). At the reduction stage, four reduced oifits files will thus be produced (one for each BCD configuration). If the N-band photometry step (with chopping) is added to the sequence (with the LM-band still recording interferometric and photometric data), 2 additional 'chopped' oifits files (IN-IN and OUT-OUT) are produced in LM-band.|
 | **esorex / recipes** | `esorex` is ESO's command-line engine that runs the low-level *recipes* (`mat_*` programs). The `matisse` CLI orchestrates which recipes run, in which order, on which files — so you don't have to. |
 
 ---
@@ -306,7 +306,7 @@ This is the **transfer-function (visibility) calibration**. It:
 <!-- markdownlint-disable-next-line MD028 -->
 
 This step is normally run **on the calibrated data** (the output of
-`matisse calibrate`), so point `--data-dir` at your `calibrated/` folder:
+`matisse calibrate`), so point `--data-dir` at your `calibrated/` folder (and do not forget to move your calibrators oifits files in your `calibrated/` folder):
 
 ```bash
 # Total flux in the LM band, calibrator chosen automatically (closest in time)
@@ -344,6 +344,17 @@ OUT_OUT) cancels instrumental phase offsets, yielding a better **differential
 phase** and **closure-phase** correction as well as improved SNR. These
 commands compute and apply the corresponding corrections (often called
 *magic numbers*).
+
+### Merge exposures
+If you want to increase the SNR of your data and improve the phase correction, 
+it is recommended to merge the calibrated oifits files of a MATISSE observing sequence.
+However, since the **BCD** (Beam Commuting Device) swaps the VLTI beams between exposures,
+those oifits files cannot be merged directly. A rearrangement of the beam pairs must 
+be done to merge correctly the data for each physical baseline. For that, use bcd merge:
+
+  `matisse bcd merge /data/output/calibrated`
+
+Note: by default, it will merge separately the ' non chopped' data (nochop) and the 'chopped' data (chop). 
 
 ### Compute BCD magic numbers
 
@@ -394,11 +405,9 @@ Main options:
  the OUT_OUT convention.
 - Compare BCD modes across each template start:
   `matisse bcd compare /data/output/reduced_OIFITS`
-- Merge BCD modes only:
-  `matisse bcd merge /data/output/reduced_OIFITS`
 
 > [!NOTE]
-> The BCD corrections are usually treated as an expert tool to analyse intermediate data products and explore more challenging datasets. The *Magic Numbers* are generally well corrected by applying the standard transfer function (`matisse calibrate`) and are optimised once the BCD positions are merged. Feel free to try the provided tool, but do not hesitate to contact the VLTI centre or open a GitHub issue if you require assistance.
+> The BCD corrections are usually treated as an expert tool to analyse intermediate data products and explore more challenging datasets. The *Magic Numbers* are generally well corrected by applying the standard transfer function (`matisse calibrate`) and are optimised once the BCD positions are merged. Feel free to try the provided tool, but do not hesitate to contact the VLTI expertise centres or open a GitHub issue if you require assistance.
 
 ---
 
