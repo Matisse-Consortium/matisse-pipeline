@@ -103,9 +103,7 @@ class CalibratorSpectrum:
 # ---------------------------------------------------------------------------
 
 # _STARSFLUX_BASE_URL = "https://home.strw.leidenuniv.nl/~gamez/catalog/fitsfiles/Aug20"
-_STARSFLUX_BASE_URL = (
-    "https://home.strw.leidenuniv.nl/~gamez/catalog/fitsfilesFinal/Dec30"
-)
+_STARSFLUX_BASE_URL = "https://home.strw.leidenuniv.nl/~gamez/catalog/fitsfilesFinal/"
 
 
 def lookup_starsflux(
@@ -139,17 +137,17 @@ def lookup_starsflux(
         return None
 
     logger.info("Checking if '%s' is in MDFC / STARSFLUX catalog...", cal_name)
+    from astroquery.vizier import Vizier
 
+    vizier_harvard = Vizier(vizier_server="vizier.cfa.harvard.edu")
     try:
-        result = Vizier.query_object(cal_name, catalog="II/361")
+        result = vizier_harvard.query_object(cal_name, catalog="II/361")
         if not result or len(result) == 0:
             logger.info("Calibrator '%s' not found in MDFC catalog.", cal_name)
             return None
-
         # Clean up the Vizier name to build the URL
         cal_name_vizier = result[0]["Name"][0].replace(" ", "").replace("*", "")
         url = f"{_STARSFLUX_BASE_URL}{cal_name_vizier}.fits"
-        logger.info("Downloading spectrum from %s", url)
 
         # Open the FITS STARFLUX database file and extract the spectrum and diameter
         # _STARSFLUX_BASE_URL is the base URL from Leiden observatory.
